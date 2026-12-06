@@ -1,0 +1,125 @@
+/* /machete/hero-4 — hero reorganisations over the flags photo. No hover lift (jurnal, regula 6). */
+
+.site section.h4-hero { position: relative; isolation: isolate; overflow: hidden; padding-block: 56px 48px; background-color: #e6eef3;
+  background-image: url('/hero/steaguri-1600.jpg');
+  background-image: image-set(url('/hero/steaguri-1600.avif') type('image/avif'), url('/hero/steaguri-1600.webp') type('image/webp'), url('/hero/steaguri-1600.jpg') type('image/jpeg'));
+  background-size: cover; background-position: center; background-repeat: no-repeat; }
+.site section.h4-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, rgb(250 252 253 / .86) 0%, rgb(250 252 253 / .68) 48%, rgb(250 252 253 / .34) 100%); }
+.site section.h4-hero .wrap { max-width: 1640px; padding-left: clamp(20px, 4.2vw, 88px); padding-right: clamp(20px, 4.2vw, 88px); }
+@media (min-width: 1000px) {
+  .site section.h4-hero { min-height: calc(100svh - 89px); display: flex; }
+  .site section.h4-hero > .wrap { flex: 1; width: 100%; display: flex; flex-direction: column; justify-content: center; }
+}
+
+/* shared text */
+.h4-hero h1 { font-size: clamp(38px, 4.3vw, 76px); line-height: 1; letter-spacing: -0.035em; color: #0f2a36; margin: 0; max-width: 13ch; }
+.h4-sub { margin-top: 18px; font-size: clamp(18px, 1.35vw, 24px); color: #2f4350; }
+
+/* one bar: battery type + main button */
+.h4-bar { display: flex; gap: 8px; margin-top: 34px; padding: 8px; max-width: 660px; background: #fff; border-radius: 16px; box-shadow: 0 18px 40px rgb(15 42 54 / .14), 0 0 0 1px rgb(15 42 54 / .08); }
+.h4-bar label { flex: 1; min-width: 0; display: grid; gap: 2px; padding: 8px 14px; border-radius: 10px; cursor: pointer; background: color-mix(in srgb, var(--accent) 5%, #fff); }
+.h4-bar label:focus-within { box-shadow: inset 0 0 0 2px var(--accent); }
+.h4-bar small, .h4d-strip small { font-size: 12.5px; color: var(--ink-2); font-weight: 500; }
+.h4-bar select, .h4d-strip select { border: 0; background: transparent; padding: 0; font: inherit; font-weight: 600; font-size: 16px; color: var(--ink); width: 100%; outline: none; cursor: pointer; text-overflow: ellipsis; }
+.h4-bar .btn { flex: none; border-radius: 11px; padding-inline: 26px; gap: 8px; }
+@media (max-width: 560px) { .h4-bar { flex-direction: column; } .h4-bar .btn { justify-content: center; } }
+
+/* the live answer as plain facts */
+.h4-facts { list-style: none; margin: 30px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 16px 36px; }
+.h4-facts li { display: flex; gap: 10px; align-items: flex-start; }
+.h4-facts svg { color: var(--accent); flex: none; margin-top: 3px; }
+.h4-facts span { display: grid; line-height: 1.35; }
+.h4-facts b { font-size: 15.5px; color: #0f2a36; }
+.h4-facts small { font-size: 13.5px; color: #2f4350; }
+.h4-facts.stack { display: grid; gap: 14px; margin-top: 26px; padding-top: 22px; border-top: 1px solid rgb(15 42 54 / .12); }
+
+/* phone + floating chips */
+.h4-hero .hm2-iphone { width: clamp(260px, min(19vw, (100svh - 230px) / 2.2), 330px) !important; }
+.h4-pw { position: relative; width: fit-content; margin-inline: auto; }
+.h4-chip { position: absolute; z-index: 3; display: flex; gap: 10px; align-items: center; padding: 10px 16px 10px 12px; white-space: nowrap;
+  background: rgb(255 255 255 / .94); border-radius: 14px; box-shadow: 0 14px 30px rgb(15 42 54 / .16), 0 0 0 1px rgb(15 42 54 / .06); }
+.h4-chip svg { color: var(--accent); flex: none; }
+.h4-chip span { display: grid; line-height: 1.25; }
+.h4-chip small { font-size: 12px; color: var(--ink-2); }
+.h4-chip b { font-size: 15px; color: var(--ink); }
+.h4-chip.c1 { right: calc(100% - 18px); top: 30%; }
+.h4-chip.c2 { left: calc(100% - 18px); bottom: 20%; }
+@media (max-width: 700px) { .h4-chip { display: none; } }
+
+/* A — centred, phone rising from the bottom edge */
+.site section.h4-a { padding-bottom: 0; }
+.site section.h4-a::before { background: radial-gradient(ellipse 70% 80% at 50% 30%, rgb(250 252 253 / .9), rgb(250 252 253 / .6) 75%); }
+.site section.h4-a > .wrap { justify-content: flex-end; }
+.h4a-top { display: grid; justify-items: center; text-align: center; }
+.h4-a h1 { max-width: 16ch; }
+.h4-a .h4-bar { width: min(660px, 100%); text-align: left; }
+.h4-meta { margin-top: 16px; font-size: 15px; color: #2f4350; }
+.h4-meta b { color: #0f2a36; }
+.h4a-phone { margin-top: 44px; margin-bottom: -190px; }
+.h4-a .hm2-iphone { width: 300px !important; }
+.h4-a .h4-chip.c1 { right: calc(100% + 28px); top: 60px; }
+.h4-a .h4-chip.c2 { left: calc(100% + 28px); top: 140px; bottom: auto; }
+@media (max-width: 700px) { .h4a-phone { margin-bottom: -240px; } .h4-a .hm2-iphone { width: 260px !important; } }
+
+/* B — text left, phone right */
+.h4b-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(32px, 5vw, 96px); align-items: center; }
+@media (max-width: 999px) { .h4b-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* C — glass panel right, flags free on the left */
+.site section.h4-c::before { background: linear-gradient(90deg, rgb(250 252 253 / .08) 0%, rgb(250 252 253 / .2) 45%, rgb(250 252 253 / .5) 100%); }
+.h4c-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 620px); gap: clamp(28px, 3vw, 56px); align-items: center; }
+.h4c-phone { grid-column: 2; }
+.h4c-panel { grid-column: 3; padding: clamp(28px, 2.8vw, 48px); border-radius: 24px; background: rgb(255 255 255 / .8); backdrop-filter: blur(14px) saturate(1.15); -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  box-shadow: 0 30px 60px rgb(15 42 54 / .18), 0 0 0 1px rgb(255 255 255 / .7); }
+.h4c-panel h1 { font-size: clamp(36px, 3.2vw, 58px); }
+.h4c-panel .h4-bar { margin-top: 26px; box-shadow: 0 0 0 1px rgb(15 42 54 / .1); }
+@media (max-width: 1199px) { .h4c-grid { grid-template-columns: auto minmax(0, 1fr); } .h4c-phone { grid-column: 1; } .h4c-panel { grid-column: 2; } }
+@media (max-width: 760px) { .h4c-grid { grid-template-columns: minmax(0, 1fr); } .h4c-phone { grid-column: 1; grid-row: 2; justify-self: center; } .h4c-panel { grid-column: 1; } }
+
+/* D — title + phone on top, live strip across the bottom */
+.h4d-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 48px; align-items: center; flex: 1; }
+.h4d-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 34px; }
+.h4d-ctas .btn { gap: 8px; }
+.h4-link { font-weight: 600; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.h4-d .hm2-iphone { width: clamp(240px, min(16vw, (100svh - 360px) / 2.2), 300px) !important; }
+.h4d-right { display: grid; justify-items: center; }
+.h4d-strip { margin-top: 32px; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; background: #fff; border-radius: 20px; box-shadow: 0 18px 40px rgb(15 42 54 / .14), 0 0 0 1px rgb(15 42 54 / .08); }
+.h4d-strip > * { display: grid; gap: 2px; align-content: center; padding: 18px 24px; min-width: 0; border-left: 1px solid var(--line); }
+.h4d-strip > label { border-left: 0; border-radius: 20px 0 0 20px; background: color-mix(in srgb, var(--accent) 6%, #fff); cursor: pointer; }
+.h4d-strip > label:focus-within { box-shadow: inset 0 0 0 2px var(--accent); }
+.h4d-strip b { font-size: clamp(18px, 1.4vw, 24px); letter-spacing: -0.02em; color: var(--ink); }
+.h4d-strip span { font-size: 13.5px; color: var(--ink-2); }
+@media (max-width: 999px) { .h4d-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .h4d-strip { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .h4d-strip > label { grid-column: 1 / -1; border-radius: 20px 20px 0 0; } .h4d-strip > :nth-child(3) { border-left: 0; } .h4d-strip > :nth-child(n+2) { border-top: 1px solid var(--line); } .h4d-strip > :last-child { grid-column: 1 / -1; border-left: 0; } }
+
+/* mobile: one even veil so text reads anywhere */
+@media (max-width: 700px) { .site section.h4-hero::before { background: rgb(250 252 253 / .74); } .site section.h4-hero { padding-block: 36px 36px; } }
+@media (max-width: 420px) { .h4-sub { font-size: 16px; } }
+
+/* smaller hero elements, fitted to the screen; phone text keeps a readable minimum size */
+.h4-hero h1 { font-size: clamp(34px, 3.4vw, 60px); line-height: 1.04; }
+.h4c-panel h1 { font-size: clamp(32px, 2.7vw, 48px); }
+.h4-sub { margin-top: 14px; font-size: clamp(17px, 1.15vw, 21px); }
+.h4-bar { max-width: 600px; margin-top: 28px; }
+.h4-bar label { padding-block: 6px; }
+.h4-facts { margin-top: 24px; }
+.h4-hero .hm2-iphone { width: clamp(250px, min(16.5vw, (100svh - 250px) / 2.15), 290px) !important; }
+.h4-a .hm2-iphone { width: 270px !important; }
+.h4-d .hm2-iphone { width: clamp(240px, min(15vw, (100svh - 330px) / 2.15), 270px) !important; }
+.h4-hero .pp-top { font-size: max(4.3cqw, 11.5px); }
+.h4-hero .pp-top b { font-size: max(4.8cqw, 13px); }
+.h4-hero .pp-hero { padding-block: 4cqw 3.4cqw; }
+.h4-hero .pp-hero b { font-size: max(5.6cqw, 15px); }
+.h4-hero .pp-hero small { font-size: max(4.1cqw, 11.5px); }
+.h4-hero .pp-chips span { font-size: max(3.7cqw, 10.5px); }
+.h4-hero .pp-rows div { font-size: max(4.5cqw, 12.5px); padding-block: 3cqw; }
+.h4-hero .pp-rows em { font-size: max(3.6cqw, 10.5px); }
+.h4-hero .pp-docs { padding-top: 3.6cqw; }
+.h4-hero .pp-docs small { font-size: max(3.6cqw, 10px); }
+.h4-hero .pp-docs span { font-size: max(4.1cqw, 11.5px); padding-block: 2.6cqw; }
+.h4-hero .h4-chip b { font-size: 14px; }
+@media (max-width: 700px) { .h4-hero .hm2-iphone, .h4-a .hm2-iphone, .h4-d .hm2-iphone { width: min(280px, 78vw) !important; } }
+.h4-d .hm2-iphone { width: clamp(256px, min(15vw, (100svh - 330px) / 2.15), 270px) !important; }
+.h4-hero .pp-hero b { font-size: max(5.6cqw, 14px); text-wrap: balance; }
+.h4-hero .pp-docs span { white-space: nowrap; }

@@ -8,3 +8,4 @@ dist/
 Thumbs.db
 cli/exemple/procesate/
 cli/exemple/erori/
+dist-ssr

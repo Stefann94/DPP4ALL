@@ -1,24 +1,24 @@
 // Product mockups for the public site: hero flow (factory form → approval → public passport) and the demo passport phone.
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Icon } from '../components/ui';
-import { QrCode } from '../components/Codes';
+import { QrCode } from '../components/Qr';
 
 export function HeroFlow() {
   return (
-    <div className="s-flow" aria-label="De la fabrică la pașaport">
+    <div className="s-flow" aria-label="De la documente la pașaport">
       <div className="frame">
         <div className="phone"><div className="scr">
-          <div className="bar zh" lang="zh"><b>欧盟数字产品护照</b><span>供应商数据填写</span></div>
-          <div className="body zh" lang="zh">
-            <div className="row2"><span>产品型号</span><div className="inp">EB-48V-14Ah</div></div>
-            <div className="row2"><span>电池化学成分</span><div className="inp">NMC 811</div></div>
-            <div className="row2"><span>额定容量</span><div className="inp">14 Ah</div></div>
-            <div className="file"><Icon name="doc" size={12} />UN38.3 报告.pdf</div>
+          <div className="bar"><b>Documente încărcate</b><span>Baterie e-bike 48V</span></div>
+          <div className="body">
+            <div className="file"><Icon name="doc" size={12} />Declarație UE.pdf</div>
+            <div className="file"><Icon name="doc" size={12} />Raport UN38.3.pdf</div>
             <div className="file"><Icon name="doc" size={12} />IEC 62133.pdf</div>
-            <div className="btnp">提交</div>
+            <div className="file"><Icon name="doc" size={12} />Fișă tehnică.pdf</div>
+            <div className="file"><Icon name="doc" size={12} />Fișă SDS.pdf</div>
+            <div className="btnp">Extrage datele</div>
           </div>
         </div></div>
-        <span className="cap"><b>1 · Fabrica</b>completează în chineză</span>
+        <span className="cap"><b>1 · Documentele</b>le încărcați voi</span>
       </div>
       <div className="frame">
         <div className="phone"><div className="scr">
@@ -53,15 +53,15 @@ const DEMOS: Record<string, { name: string; sub: string; rows: [string, string, 
   baterie: { name: 'Baterie e-bike 48V 14Ah', sub: 'Pașaport per bucată · serie SN-000187', rows: [
     ['Producător', 'Shenzhen Cell Co., CN', 'public'], ['Importator', 'SC Exemplu SRL, RO', 'public'], ['Chimie', 'Litiu-ion NMC 811', 'public'], ['Capacitate', '14 Ah · 48 V', 'public'],
     ['Amprentă de carbon', '68 kg CO₂e/kWh', 'public'], ['Stare (SoH)', '96%', 'restricted'], ['Compoziție catod/anod', 'NMC 811 / grafit', 'restricted'], ['Manual de demontare', 'PDF', 'restricted'], ['Rapoarte de test', 'UN38.3, IEC 62133', 'authority']] },
-  jucarie: { name: 'Mașinuță cu telecomandă', sub: 'Pașaportul jucăriei · lot L2611', rows: [
-    ['Producător', 'Shantou Toys Ltd., CN', 'public'], ['Importator', 'SC Exemplu SRL, RO', 'public'], ['Vârstă', '3+', 'public'], ['Avertismente', 'Conține piese mici', 'public'],
-    ['Conformitate', 'EN 71-1, -2, -3', 'public'], ['Substanțe chimice', 'Lista completă', 'restricted'], ['Rapoarte de test', 'EN 71 (laborator acreditat)', 'authority']] },
-  tricou: { name: 'Tricou bumbac organic', sub: 'Pașaport textil · model T-200', rows: [
-    ['Producător', 'Ningbo Textile Co., CN', 'public'], ['Compoziție', '100% bumbac organic', 'public'], ['Întreținere', 'Spălare 30 °C', 'public'], ['Țara de confecționare', 'China', 'public'],
-    ['Origine fibre', 'India', 'public'], ['Furnizori pe etape', '3 fabrici', 'restricted'], ['Teste REACH', 'Azo, PFAS', 'authority']] },
-  trotineta: { name: 'Trotinetă electrică 350 W', sub: 'Produs + baterie LMT', rows: [
-    ['Producător', 'Ningbo Mobility Co., CN', 'public'], ['Importator', 'SC Exemplu SRL, RO', 'public'], ['Baterie', '36 V · 10 Ah (LMT)', 'public'], ['Viteză max.', '25 km/h', 'public'],
-    ['Piese de schimb', 'Listă și surse', 'restricted'], ['Istoric baterie', 'Cicluri, evenimente', 'restricted'], ['Declarație + teste', 'EN 17128, CE', 'authority']] },
+  ev: { name: 'Baterie vehicul electric 75 kWh', sub: 'Pașaport per bucată · serie EV-4410', rows: [
+    ['Producător', 'Hefei Power Cells Co., CN', 'public'], ['Importator', 'SC Exemplu SRL, RO', 'public'], ['Chimie', 'LFP', 'public'], ['Energie', '75 kWh · 400 V', 'public'],
+    ['Amprentă de carbon', '61 kg CO₂e/kWh', 'public'], ['Conținut reciclat', 'Co 16% · Li 6% · Ni 6%', 'public'], ['Stare (SoH)', '99%', 'restricted'], ['Manual de demontare', 'PDF', 'restricted'], ['Due diligence', 'Raport 2027', 'authority']] },
+  stocare: { name: 'Baterie stocare acasă 10 kWh', sub: 'Industrială > 2 kWh · serie HS-0932', rows: [
+    ['Producător', 'Dongguan Energy Storage, CN', 'public'], ['Importator', 'SC Exemplu SRL, RO', 'public'], ['Chimie', 'LFP', 'public'], ['Energie', '10,24 kWh · 51,2 V', 'public'],
+    ['Durată de viață', '6.000 cicluri', 'public'], ['Stare (SoH)', '97%', 'restricted'], ['Piese de schimb', 'Listă și surse', 'restricted'], ['Rapoarte de test', 'IEC 62619, UN38.3', 'authority']] },
+  trotineta: { name: 'Baterie trotinetă 36 V 10 Ah', sub: 'Transport ușor (LMT) · serie SC-2207', rows: [
+    ['Producător', 'Ningbo Mobility Co., CN', 'public'], ['Importator', 'SC Exemplu SRL, RO', 'public'], ['Chimie', 'Litiu-ion NMC', 'public'], ['Capacitate', '10 Ah · 36 V', 'public'],
+    ['Amprentă de carbon', '72 kg CO₂e/kWh', 'public'], ['Istoric baterie', 'Cicluri, evenimente', 'restricted'], ['Rapoarte de test', 'UN38.3, IEC 62133', 'authority']] },
 };
 const RANK: Record<Tier, number> = { public: 0, restricted: 1, authority: 2 };
 
@@ -69,7 +69,9 @@ export function DemoPassport() {
   const [p, setP] = useState<keyof typeof DEMOS>('baterie');
   const [as, setAs] = useState<Tier>('public');
   const d = DEMOS[p]!;
-  const demoUrl = typeof window !== 'undefined' ? `${window.location.origin}/p/pp_homecell10` : null;
+  // set after mount so the prerendered HTML and the first browser render match
+  const [demoUrl, setDemoUrl] = useState<string | null>(null);
+  useEffect(() => setDemoUrl(`${window.location.origin}/p/pp_homecell10`), []);
   return (
     <div className="s-demo">
       <div className="stack lg">

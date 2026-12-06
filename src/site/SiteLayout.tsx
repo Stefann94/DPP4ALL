@@ -1,11 +1,13 @@
 // Public site chrome: announcement bar, header, footer. Reused by every public page.
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useNavigate } from 'react-router-dom';
 import { useDB } from '../api/store';
 import { Icon, useToast } from '../components/ui';
 import { checkGtin, parseDigitalLinkPath } from '../lib/gs1';
 import { CATALOG_UPDATED, CATEGORIES } from '../data/regulations';
 import { LogoMark } from '../components/LogoMark';
+import { BatteryPicto } from '../components/BatteryPicto';
 import './site.css';
 
 export function Logo({ light }: { light?: boolean }) {
@@ -17,15 +19,19 @@ export function Logo({ light }: { light?: boolean }) {
   );
 }
 
+const TYPES = CATEGORIES[0]!.subtypes ?? [];
+
+/** Tells the Home checker which battery type was picked in the navbar (Home listens for this event). */
+const pickType = (sub: string) => window.dispatchEvent(new CustomEvent('dpp:pick-type', { detail: sub }));
+
 const AUDIENCES: [string, string, string, string][] = [
-  ['#verificator', 'battery', 'Importatori', 'Ce vi se aplică și cum publicați pașaportul'],
-  ['#furnizori', 'users', 'Fabrici și furnizori · 供应商', 'Cum completați datele cerute de clientul din UE'],
+  ['#verificator', 'battery', 'Importatori de baterii', 'Ce vi se aplică și cum publicați pașaportul'],
   ['mailto:parteneri@dpp4all.eu', 'webhook', 'Brokeri vamali și parteneri', 'Mai mulți clienți, sub marca voastră'],
   ['/cerere-acces', 'lock', 'Reciclatori și autorități', 'Cereți acces la datele restricționate'],
 ];
 
 /** Small dropdown used by the brand navbar (Categorii, Pentru cine, limbă). Closes on outside click / Esc. */
-function NavDrop({ label, children, wide, align = 'left' }: { label: ReactNode; children: ReactNode; wide?: boolean; align?: 'left' | 'right' }) {
+function NavDrop({ label, children, wide, align = 'left', menuClass = '' }: { label: ReactNode; children: ReactNode; wide?: boolean; align?: 'left' | 'right'; menuClass?: string }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -38,7 +44,7 @@ function NavDrop({ label, children, wide, align = 'left' }: { label: ReactNode; 
   return (
     <div className="s-drop" ref={ref}>
       <button type="button" className={'s-navbtn' + (open ? ' open' : '')} aria-expanded={open} onClick={() => setOpen(o => !o)}>{label}<Icon name="chevronDown" size={14} /></button>
-      {open && <div className={'s-dmenu' + (wide ? ' wide' : '') + (align === 'right' ? ' right' : '')} onClick={() => setOpen(false)}>{children}</div>}
+      {open && <div className={'s-dmenu' + (wide ? ' wide' : '') + (align === 'right' ? ' right' : '') + (menuClass ? ' ' + menuClass : '')} onClick={() => setOpen(false)}>{children}</div>}
     </div>
   );
 }
@@ -77,10 +83,80 @@ function PassportSearch() {
   );
 }
 
+/** The four battery-type tiles (navbar panel and mobile menu). */
+function BatteryTiles({ compact }: { compact?: boolean }) {
+  return (
+    <div className={'s-btiles' + (compact ? ' compact' : '')}>
+      {TYPES.map(t => (
+        <a key={t.id} href="#verificator" onClick={() => pickType(t.id)} className="s-btile">
+          <span className="pic"><BatteryPicto id={t.id} size={40} /></span>
+          <b>{t.label}</b>
+          {!compact && <small>{t.hint}</small>}
+          <span className={'need' + (t.full ? ' full' : '')}>{t.full ? 'Pașaport complet' : 'Doar cod QR'}</span>
+        </a>
+      ))}
+    </div>
+  );
+}
+
+const PANEL_W = 820; // design width; below it the panel shrinks and the tiles scale with it (container query units)
+
+/** "Baterii" dropdown: panel anchored under the navbar with a caret pointing at the button; the page is dimmed and lightly blurred.
+ *  Rendered through a portal (the sticky header has backdrop-filter, which would trap position: fixed). Re-measured on resize/scroll. */
+function BatteryMenu() {
+  const [open, setOpen] = useState(false);
+  const btn = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const [geo, setGeo] = useState({ top: 88, left: 16, width: PANEL_W, arrow: 60 });
+  const place = useCallback(() => {
+    const b = btn.current; if (!b) return;
+    const r = b.getBoundingClientRect();
+    const top = (b.closest('header') ?? b).getBoundingClientRect().bottom;
+    const vw = document.documentElement.clientWidth;
+    const width = Math.min(PANEL_W, vw - 32);
+    const cx = r.left + r.width / 2;
+    const left = Math.min(Math.max(cx - width / 2, 16), vw - width - 16);
+    setGeo({ top, left, width, arrow: Math.min(Math.max(cx - left, 24), width - 24) });
+  }, []);
+  useLayoutEffect(() => {
+    if (!open) return;
+    place();
+    const outside = (e: MouseEvent) => { const t = e.target as Node; if (!btn.current?.contains(t) && !panel.current?.contains(t)) setOpen(false); };
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(false); btn.current?.focus(); } };
+    const mq = window.matchMedia('(max-width: 980px)'); // the navbar collapses into the mobile menu there
+    const collapse = () => { if (mq.matches) setOpen(false); };
+    window.addEventListener('resize', place); window.addEventListener('scroll', place, { passive: true });
+    document.addEventListener('mousedown', outside); document.addEventListener('keydown', esc); mq.addEventListener('change', collapse);
+    return () => {
+      window.removeEventListener('resize', place); window.removeEventListener('scroll', place);
+      document.removeEventListener('mousedown', outside); document.removeEventListener('keydown', esc); mq.removeEventListener('change', collapse);
+    };
+  }, [open, place]);
+  return (
+    <div className="s-drop">
+      <button ref={btn} type="button" className={'s-navbtn' + (open ? ' open' : '')} aria-expanded={open} aria-controls="meniu-baterii" onClick={() => setOpen(o => !o)}>Baterii<Icon name="chevronDown" size={14} /></button>
+      {open && btn.current && createPortal(
+        <>
+          <div className="s-dim" style={{ top: geo.top }} aria-hidden="true" />
+          <div id="meniu-baterii" ref={panel} className="s-bpanel" role="region" aria-label="Tipuri de baterii"
+            style={{ top: geo.top + 12, left: geo.left, width: geo.width, '--ax': geo.arrow + 'px' } as CSSProperties}
+            onClick={e => { if ((e.target as HTMLElement).closest('a')) setOpen(false); }}>
+            <BatteryTiles />
+            <div className="s-bfoot">
+              <a href="#termene"><Icon name="calendar" size={15} />Toate termenele</a>
+              <a href="#demo"><Icon name="eye" size={15} />Pașaport demo</a>
+              <a href="#intrebari"><Icon name="help" size={15} />Întrebări frecvente</a>
+            </div>
+          </div>
+        </>, btn.current.closest('.site') ?? document.body)}
+    </div>
+  );
+}
+
 export function SiteLayout({ children }: { children: ReactNode }) {
   const session = useDB(d => d.session);
   const [open, setOpen] = useState(false);
-  useEffect(() => { document.title = 'DPP4ALL — Pașaportul digital pentru fiecare produs importat'; }, []);
+  useEffect(() => { document.title = 'DPP4ALL — Pașaportul digital pentru bateriile importate'; }, []);
   return (
     <div className="site">
       <header className="s-header brand nav-v1">
@@ -88,9 +164,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <Logo light />
           <nav className="s-nav" aria-label="Navigare site">
             <a href="#verificator">Verifică produsele</a>
-            <NavDrop label="Categorii" wide>
-              {CATEGORIES.map(c => <a key={c.id} href="#categorii" className="s-ditem"><Icon name={c.icon} size={17} /><span><b>{c.name}</b><small>{c.badge}</small></span></a>)}
-            </NavDrop>
+            <BatteryMenu />
             <a href="#termene">Termene</a>
             <a href="#preturi">Prețuri</a>
             <NavDrop label="Pentru cine">
@@ -104,7 +178,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <NavDrop label={<><Icon name="globe" size={16} />RO</>} align="right">
               <button type="button" className="s-ditem on">Română</button>
               <button type="button" className="s-ditem" disabled>English · în curând</button>
-              <button type="button" className="s-ditem" disabled lang="zh">中文 · 即将推出</button>
+              <button type="button" className="s-ditem" disabled>Chineză · în curând</button>
             </NavDrop>
             {session
               ? <Link className="btn white" to="/panou"><span className="hide-sm">Deschide aplicația</span><span className="show-sm">Aplicația</span></Link>
@@ -115,13 +189,14 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <button className="btn ghost icon s-menu-btn" aria-label="Meniu" aria-expanded={open} onClick={() => setOpen(o => !o)}><Icon name={open ? 'x' : 'menu'} /></button>
           </div>
         </div>
+        {open && <div className="s-mdim" aria-hidden="true" onClick={() => setOpen(false)} />}
         {open && (
           <nav className="s-mobile" onClick={() => setOpen(false)}>
+            <span className="s-mcap">Baterii</span>
+            <BatteryTiles compact />
             <a href="#verificator">Verifică produsele</a>
-            <a href="#categorii">Categorii</a>
             <a href="#termene">Termene</a>
             <a href="#preturi">Prețuri</a>
-            <a href="#furnizori">Fabrici și furnizori · 供应商</a>
             <Link to="/cerere-acces">Reciclatori și autorități</Link>
             <Link to="/login">Autentificare</Link>
           </nav>
@@ -136,21 +211,20 @@ export function SiteLayout({ children }: { children: ReactNode }) {
 function SiteFooter() {
   const toast = useToast();
   const [email, setEmail] = useState('');
-  const cats = useMemo(() => CATEGORIES.slice(0, 6), []);
   return (
     <footer className="s-footer">
       <div className="wrap">
         <div className="cols">
           <div className="stack">
             <Logo light />
-            <p>Pașapoarte digitale de produs pentru importatori și distribuitori. Date găzduite în România (UE).</p>
+            <p>Pașapoarte digitale pentru bateriile importate în UE. Date găzduite în România (UE).</p>
             <form className="stack sm" onSubmit={e => { e.preventDefault(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { toast('Introdu o adresă de e-mail validă.', 'bad'); return; } try { localStorage.setItem('dpp4all-alerts', email); } catch { /* ignore */ } setEmail(''); toast('Gata: primești alertele DPP pe e-mail.'); }}>
               <label htmlFor="ft-email" style={{ color: '#fff', fontWeight: 600 }}>Alerte DPP pe e-mail</label>
               <div className="row nowrap-row"><input id="ft-email" className="input" type="email" placeholder="nume@firma.ro" value={email} onChange={e => setEmail(e.target.value)} /><button className="btn primary">Abonează-mă</button></div>
             </form>
           </div>
-          <div><h4>Produs</h4><a href="#cum-functioneaza">Cum funcționează</a><a href="#demo">Pașaport demo</a><a href="#furnizori">Portal furnizori</a><a href="#preturi">Prețuri</a><Link to="/login">Autentificare</Link></div>
-          <div><h4>Categorii</h4>{cats.map(c => <a key={c.id} href="#categorii">{c.name}</a>)}</div>
+          <div><h4>Produs</h4><a href="#cum-functioneaza">Cum funcționează</a><a href="#demo">Pașaport demo</a><a href="#documente">Extragere din documente</a><a href="#preturi">Prețuri</a><Link to="/login">Autentificare</Link></div>
+          <div><h4>Baterii</h4>{TYPES.map(t => <a key={t.id} href="#categorii">{t.label}</a>)}</div>
           <div><h4>Resurse</h4><a href="#termene">Calendar termene</a><a href="#verificator">Am nevoie de DPP?</a><a href="#intrebari">Întrebări frecvente</a><a href="https://single-market-economy.ec.europa.eu/single-market/digital-product-passport_en" target="_blank" rel="noreferrer">Comisia Europeană: DPP</a></div>
           <div><h4>Firmă</h4><a href="#incredere">Securitate și date</a><a href="mailto:contact@dpp4all.eu">contact@dpp4all.eu</a><a href="#">Termeni</a><a href="#">Confidențialitate</a><a href="#">DPA</a></div>
         </div>

@@ -103,3 +103,100 @@
   .hm2-phone { position: static; margin: 18px auto 0; width: 210px; }
   .hm2-proof { margin-top: 28px; }
 }
+
+/* hero iPhone (replaces the old dark phone): overlaps the answer card bottom-right */
+.hm2-stack { padding-right: 168px; padding-bottom: 70px; }
+.hm2-stack > .hm2-iphone { position: absolute; right: -18px; bottom: -14px; z-index: 2; }
+@media (max-width: 600px) { .hm2-stack { padding: 0; } .hm2-stack > .hm2-iphone { position: relative; right: auto; bottom: auto; margin: 22px auto 0; } }
+
+/* larger, readable hero iPhone: more room for the right column */
+@media (min-width: 981px) { .hm2-hero .hm2-split:has(.hm2-iphone) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.hm2-stack { padding-right: 232px; padding-bottom: 120px; }
+.hm2-stack > .hm2-iphone { right: -26px; bottom: -8px; }
+@media (max-width: 1180px) and (min-width: 601px) { .hm2-stack { padding-right: 226px; } .hm2-stack > .hm2-iphone { width: 240px !important; right: 0; } }
+@media (max-width: 600px) { .hm2-stack { padding: 0; } .hm2-stack > .hm2-iphone { width: min(300px, 82vw) !important; right: auto; bottom: auto; } }
+
+/* Hero photo background (public/hero/steaguri-*.{avif,webp,jpg}, mirrored so the flags sit left)
+   under a whitish veil; text colours tuned to the photo's cool glass/sky tones. */
+.site section.hm2-hero.photo { position: relative; isolation: isolate;
+  background-color: #e6eef3;
+  background-image: url('/hero/steaguri-1600.jpg');
+  background-image: image-set(url('/hero/steaguri-1600.avif') type('image/avif'), url('/hero/steaguri-1600.webp') type('image/webp'), url('/hero/steaguri-1600.jpg') type('image/jpeg'));
+  background-size: cover; background-position: center; background-repeat: no-repeat; }
+@media (max-width: 700px) {
+  .site section.hm2-hero.photo {
+    background-image: url('/hero/steaguri-800.jpg');
+    background-image: image-set(url('/hero/steaguri-800.avif') type('image/avif'), url('/hero/steaguri-800.webp') type('image/webp'), url('/hero/steaguri-800.jpg') type('image/jpeg')); }
+}
+.site section.hm2-hero.photo::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, rgb(250 252 253 / .80) 0%, rgb(250 252 253 / .62) 45%, rgb(250 252 253 / .30) 100%); }
+.hm2-hero.wide .hm2-copy h1 { color: #0f2a36; }
+.hm2-hero.wide .hm2-copy p { color: #2f4350; }
+.hm2-hero.wide .hm2-eyebrow { background: rgb(255 255 255 / .75); box-shadow: 0 0 0 1px rgb(14 124 134 / .18); }
+.hm2-hero.wide .hm2-form { box-shadow: 0 18px 40px rgb(15 42 54 / .14), 0 0 0 1px rgb(15 42 54 / .08); }
+.hm2-hero.wide .hm2-card { box-shadow: 0 18px 40px rgb(15 42 54 / .14), 0 0 0 1px rgb(15 42 54 / .06); }
+.hm2-hero.wide .hm2-proof { border-top-color: rgb(15 42 54 / .12); color: #2f4350; }
+@media (max-width: 700px) { .site section.hm2-hero.photo::before { background: rgb(250 252 253 / .68); } }
+/* short hero copy: 2-line title, 1-line subtitle, no eyebrow */
+.hm2-copy h1 { font-size: clamp(34px, 3.9vw, 52px); max-width: none; margin-top: 0; }
+.hm2-copy p { font-size: 19px; }
+@media (max-width: 600px) { .hm2-copy p { font-size: 17px; } }
+
+/* full-width hero on large screens (photo hero): wider container shared with the navbar,
+   hero fills the first screen, card and phone side by side instead of overlapping */
+@media (min-width: 1200px) {
+  .site .s-header .wrap, .site section.hm2-hero.wide .wrap { max-width: 1640px; padding-left: clamp(24px, 4.2vw, 88px); padding-right: clamp(24px, 4.2vw, 88px); }
+  .site section.hm2-hero.wide { min-height: calc(100svh - 89px); display: flex; flex-direction: column; padding-block: 40px 28px; }
+  .site section.hm2-hero.wide > .wrap { flex: 1; width: 100%; display: flex; flex-direction: column; justify-content: center; }
+  .hm2-hero.wide .hm2-split { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr) !important; gap: clamp(40px, 5vw, 96px); flex: 1; }
+  .hm2-hero.wide .hm2-copy h1 { font-size: clamp(48px, 3.7vw, 72px); line-height: 1.02; }
+  .hm2-hero.wide .hm2-copy p { font-size: clamp(19px, 1.25vw, 23px); }
+  .hm2-hero.wide .hm2-form.grid { max-width: none; margin-top: 34px; }
+  .hm2-hero.wide .hm2-stack { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(24px, 2.4vw, 44px); padding: 0; }
+  .hm2-hero.wide .hm2-stack > .hm2-iphone { position: relative; right: auto; bottom: auto; width: clamp(250px, min(17.5vw, (100svh - 250px) / 2.05), 330px) !important; }
+  .hm2-hero.wide .hm2-card.compact { padding: clamp(18px, 1.5vw, 26px); gap: 14px; }
+  .hm2-hero.wide .hm2-card.compact .hm2-big b { font-size: clamp(22px, 1.6vw, 28px); }
+  .hm2-hero.wide .hm2-proof { margin-top: 32px; font-size: 14.5px; justify-content: space-between; }
+}
+
+/* smaller hero elements (same structure): title, form, card and phone scaled down;
+   phone text keeps a readable minimum size in px */
+@media (min-width: 1200px) {
+  .hm2-hero.wide .hm2-copy h1 { font-size: clamp(40px, 3vw, 56px); line-height: 1.04; }
+  .hm2-hero.wide .hm2-copy p { font-size: clamp(17px, 1.05vw, 20px); }
+  .hm2-hero.wide .hm2-form.grid { max-width: 580px; margin-top: 28px; }
+  .hm2-hero.wide .hm2-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
+  .hm2-hero.wide .hm2-stack { grid-template-columns: minmax(0, 390px) auto; justify-content: end; }
+  .hm2-hero.wide .hm2-stack > .hm2-iphone { width: clamp(250px, min(15vw, (100svh - 250px) / 2.15), 290px) !important; }
+  .hm2-hero.wide .hm2-card.compact { padding: 18px; gap: 12px; }
+  .hm2-hero.wide .hm2-card.compact .hm2-big b { font-size: clamp(21px, 1.35vw, 24px); }
+}
+.hm2-hero .pp-top { font-size: max(4.3cqw, 11.5px); }
+.hm2-hero .pp-top b { font-size: max(4.8cqw, 13px); }
+.hm2-hero .pp-hero { padding-block: 4cqw 3.4cqw; }
+.hm2-hero .pp-hero b { font-size: max(5.6cqw, 14px); text-wrap: balance; }
+.hm2-hero .pp-hero small { font-size: max(4.1cqw, 11.5px); }
+.hm2-hero .pp-chips span { font-size: max(3.7cqw, 10.5px); }
+.hm2-hero .pp-rows div { font-size: max(4.5cqw, 12.5px); padding-block: 3cqw; }
+.hm2-hero .pp-rows em { font-size: max(3.6cqw, 10.5px); }
+.hm2-hero .pp-docs { padding-top: 3.6cqw; }
+.hm2-hero .pp-docs small { font-size: max(3.6cqw, 10px); }
+.hm2-hero .pp-docs span { font-size: max(4.1cqw, 11.5px); padding-block: 2.6cqw; white-space: nowrap; }
+@media (min-width: 1200px) {
+  .site section.hm2-hero.wide { padding-block: 28px 14px; }
+  .hm2-hero.wide .hm2-proof { margin-top: 22px; padding-top: 14px; }
+}
+
+/* Animated blue-cyan hero background (Home). Ultra cheap: three blurred-by-gradient blobs,
+   only transform animates (compositor thread, no repaint, no JS per frame); paused off-screen (FlowBg) and for reduced motion. */
+.site section.hm2-hero.flow { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(180deg, #f3fafd 0%, #e9f5fa 100%); }
+.hm-flow { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; }
+.hm-flow i { position: absolute; width: 58vmax; height: 58vmax; border-radius: 50%; will-change: transform; animation: hm-flow-a 10s ease-in-out infinite alternate; }
+.hm-flow i:nth-child(1) { left: -14vmax; top: -26vmax; background: radial-gradient(closest-side, rgb(56 189 248 / .55), rgb(56 189 248 / 0)); }
+.hm-flow i:nth-child(2) { right: -18vmax; top: -10vmax; background: radial-gradient(closest-side, rgb(34 211 238 / .52), rgb(34 211 238 / 0)); animation-name: hm-flow-b; animation-duration: 12.5s; }
+.hm-flow i:nth-child(3) { left: 22vw; bottom: -36vmax; background: radial-gradient(closest-side, rgb(94 234 212 / .46), rgb(94 234 212 / 0)); animation-name: hm-flow-c; animation-duration: 15s; }
+@keyframes hm-flow-a { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(22vw, 16vh, 0) scale(1.18); } }
+@keyframes hm-flow-b { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-26vw, 20vh, 0) scale(.88); } }
+@keyframes hm-flow-c { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-18vw, -26vh, 0) scale(1.22); } }
+.hm-flow.paused i { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .hm-flow i { animation: none; } }

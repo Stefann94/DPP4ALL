@@ -29,8 +29,29 @@ Datele demo sunt inventate și se salvează în browser (localStorage). Backend-
 ## Comenzi
 
 ```bash
-npm run build       # build de producție
+npm run build       # build de producție (+ pagina Acasă generată static)
+npm run preview     # servește dist/ local, pe :4173
 npm run typecheck   # verificare tipuri
 node cli/dpp.mjs template --out sablon.xlsx
 node cli/dpp.mjs validate produse.xlsx
+```
+
+## Viteză: pagina Acasă e statică
+
+`npm run build` face trei pași: build-ul pentru browser, un build pentru Node (`src/entry-server.tsx`) și `scripts/prerender.mjs`, care scrie Acasă ca HTML complet în `dist/index.html`, cu CSS-ul inclus. Browserul o afișează fără să aștepte JavaScript; apoi React se atașează la ea (`hydrateRoot` în `src/main.tsx`).
+
+- `dist/index.html`: Acasă, gata desenată. `dist/app.html`: învelișul gol pentru toate celelalte rute (aplicația).
+- Fonturile Geist sunt găzduite local (`public/fonts`, licență OFL), fără Google Fonts.
+- Textele cu date („peste N zile”) pornesc cu ziua build-ului și se recalculează în browser (`src/lib/today.ts`). Reconstruiți zilnic, ca HTML-ul static să rămână la zi.
+- Pagini noi statice: adăugați-le în `PAGES` din `scripts/prerender.mjs`.
+
+Server (nginx), cu compresie și cache lung pentru fișierele cu hash:
+
+```nginx
+root /var/www/dpp4all/dist;
+gzip on; gzip_types text/css application/javascript application/json image/svg+xml;
+location = / { try_files /index.html =404; }
+location /assets/ { add_header Cache-Control "public, max-age=31536000, immutable"; }
+location /fonts/  { add_header Cache-Control "public, max-age=31536000, immutable"; }
+location / { try_files $uri /app.html; }
 ```

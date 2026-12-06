@@ -362,10 +362,9 @@ img { max-width: 100%; }
 @media (max-width: 640px) { .guide-step { grid-template-columns: 32px minmax(0, 1fr); } .guide-step > .row { grid-column: 2; } }
 
 /* modern buttons */
-.btn { border-radius: 10px; font-weight: 600; letter-spacing: -0.005em; transition: background .15s, border-color .15s, box-shadow .15s, transform .15s; box-shadow: 0 1px 2px rgb(16 24 40 / .06); }
+/* rule (jurnal): no lift on hover — buttons only change colour, never move or grow their shadow */
+.btn { border-radius: 10px; font-weight: 600; letter-spacing: -0.005em; transition: background .15s, border-color .15s, color .15s; box-shadow: 0 1px 2px rgb(16 24 40 / .06); }
 .btn.primary { box-shadow: 0 1px 2px rgb(14 124 134 / .3), inset 0 1px 0 rgb(255 255 255 / .18); }
-.btn.primary:hover:not(:disabled) { box-shadow: 0 6px 16px rgb(14 124 134 / .28), inset 0 1px 0 rgb(255 255 255 / .18); }
-@media (prefers-reduced-motion: no-preference) { .btn:hover:not(:disabled) { transform: translateY(-1px); } .btn:active:not(:disabled) { transform: none; } }
 .btn.ghost { box-shadow: none; }
 .input, .select, .textarea { border-radius: 10px; }
 h1, h2, h3, h4 { letter-spacing: -0.025em; }

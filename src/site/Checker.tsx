@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Icon, useToast } from '../components/ui';
 import { CATEGORIES, ROLE_NOTE, type Obligation, type Role } from '../data/regulations';
-import { daysUntil } from '../lib/format';
+import { daysFrom, useToday } from '../lib/today';
 
 export const ROLES: { id: Role; label: string }[] = [
   { id: 'importer', label: 'Importator' }, { id: 'distributor', label: 'Distribuitor' },
@@ -31,45 +31,55 @@ export function Checker({ preset }: { preset?: CheckerPreset }) {
       .filter(o => !o.subtypes || !c.subtypes || o.subtypes.includes(sub))
       .sort((a, b) => order[a.status] - order[b.status] || String(a.date ?? '9').localeCompare(String(b.date ?? '9')));
   }, [c, b2c, sub]);
-  const next = obligations.find(o => o.status === 'adopted' && o.date && daysUntil(o.date) > 0);
+  const today = useToday();
+  const next = obligations.find(o => o.status === 'adopted' && o.date && daysFrom(today, o.date) > 0);
+  const multi = CATEGORIES.length > 1;
+  let n = 1; // step numbers
 
   return (
     <div className="s-checker">
       <div>
-        <div className="s-step">
-          <div className="q"><i>1</i>Ce importați?</div>
-          <div className="s-cats">
-            {CATEGORIES.map(x => (
-              <button key={x.id} className="s-cat" aria-pressed={cat === x.id} onClick={() => { setCat(x.id); if (x.subtypes) setSub(x.subtypes[0]!.id); }}>
-                <Icon name={x.icon} />{x.name}
-              </button>
-            ))}
+        {multi && (
+          <div className="s-step">
+            <div className="q"><i>{n++}</i>Ce importați?</div>
+            <div className="s-cats">
+              {CATEGORIES.map(x => (
+                <button key={x.id} className="s-cat" aria-pressed={cat === x.id} onClick={() => { setCat(x.id); if (x.subtypes) setSub(x.subtypes[0]!.id); }}>
+                  <Icon name={x.icon} />{x.name}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
         {c.subtypes && (
           <div className="s-step">
-            <div className="q"><i>1b</i>Ce fel de baterie?</div>
-            <div className="chips">{c.subtypes.map(s => <button key={s.id} className={'chip' + (sub === s.id ? ' on' : '')} onClick={() => setSub(s.id)}>{s.label}</button>)}</div>
+            <div className="q"><i>{n++}</i>Ce fel de baterie importați?</div>
+            <div className="s-types">{c.subtypes.map(s => (
+              <button key={s.id} className="s-type" aria-pressed={sub === s.id} onClick={() => setSub(s.id)}>
+                <b>{s.label}</b>{s.hint && <small>{s.hint}</small>}
+              </button>
+            ))}</div>
           </div>
         )}
         <div className="s-step">
-          <div className="q"><i>2</i>Rolul vostru</div>
+          <div className="q"><i>{n++}</i>Rolul vostru</div>
           <div className="seg" style={{ flexWrap: 'wrap' }}>{ROLES.map(r => <button key={r.id} aria-pressed={role === r.id} onClick={() => setRole(r.id)}>{r.label}</button>)}</div>
         </div>
         <div className="s-step">
-          <div className="q"><i>3</i>Vindeți către consumatori?</div>
+          <div className="q"><i>{n++}</i>Vindeți către consumatori?</div>
           <div className="seg"><button aria-pressed={b2c} onClick={() => setB2c(true)}>Da</button><button aria-pressed={!b2c} onClick={() => setB2c(false)}>Nu, doar B2B</button></div>
         </div>
       </div>
 
       <aside className="s-result print-area" aria-live="polite">
+        <div className="s-result-in">
         <div className="head">
           <small>Rezultat pentru</small>
           <b style={{ fontFamily: 'var(--fh)', fontSize: 18 }}>{c.name}{c.subtypes ? ` · ${c.subtypes.find(s => s.id === sub)?.label}` : ''}</b>
-          {next && <small>Următorul termen ferm: {fmt(next.date)} (în {daysUntil(next.date!)} de zile)</small>}
+          {next && <small>Următorul termen ferm: {fmt(next.date)} (în {daysFrom(today, next.date!)} de zile)</small>}
         </div>
         <div className="body">
-          {obligations.length === 0 && <p className="muted">Pentru vânzare doar B2B, în această categorie nu există încă obligații de pașaport adoptate. Urmăriți alertele.</p>}
+          {obligations.length === 0 && <p className="muted">Pentru vânzare doar B2B, la acest tip de baterie nu există încă obligații de pașaport adoptate. Urmăriți alertele.</p>}
           {obligations.map(o => (
             <div key={o.title} className="s-ob">
               <span className={'st ' + o.status} aria-hidden="true" />
@@ -84,17 +94,18 @@ export function Checker({ preset }: { preset?: CheckerPreset }) {
           ))}
           <div className="callout info"><Icon name="info" /><div className="grow">{ROLE_NOTE[role]}</div></div>
           <div className="stack sm">
-            <b style={{ fontSize: 13.5 }}>Ce cereți fabricii</b>
+            <b style={{ fontSize: 13.5 }}>Documentele din care facem pașaportul</b>
             <div className="s-docs">{c.documents.map(d => <span key={d}>{d}</span>)}</div>
           </div>
-          <form className="stack sm no-print" onSubmit={e => { e.preventDefault(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { toast('Introdu o adresă de e-mail validă.', 'bad'); return; } try { localStorage.setItem('dpp4all-alerts', JSON.stringify({ email, cat, sub })); } catch { /* ignore */ } toast(`Te anunțăm la fiecare schimbare pentru ${c.name.toLowerCase()}.`); setEmail(''); }}>
+          <form className="stack sm no-print" onSubmit={e => { e.preventDefault(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { toast('Introdu o adresă de e-mail validă.', 'bad'); return; } try { localStorage.setItem('dpp4all-alerts', JSON.stringify({ email, cat, sub })); } catch { /* ignore */ } toast('Te anunțăm la fiecare schimbare pentru baterii.'); setEmail(''); }}>
             <div className="row nowrap-row"><input className="input" type="email" aria-label="E-mail pentru alerte" placeholder="E-mail pentru alerte" value={email} onChange={e => setEmail(e.target.value)} /><button className="btn">Trimite-mi alerte</button></div>
           </form>
-          <div className="row no-print">
-            <Link className="btn primary" to="/inregistrare">Creează primul pașaport</Link>
-            <button className="btn ghost" onClick={() => window.print()}><Icon name="print" />Descarcă PDF</button>
-          </div>
-          <p className="faint small">Linie punctată / „indicativ” = dată din planul Comisiei, fără lege adoptată. {obligations.some(o => o.verify) ? '* De verificat în Jurnalul Oficial.' : ''} Informații generale, nu consultanță juridică.</p>
+          <p className="faint small">{obligations.some(o => o.status === 'indicative') ? 'Linie punctată / „indicativ” = dată din planul Comisiei, fără lege adoptată. ' : ''}{obligations.some(o => o.verify) ? '* De verificat în Jurnalul Oficial.' : ''} Informații generale, nu consultanță juridică.</p>
+        </div>
+        <div className="foot no-print">
+          <Link className="btn primary" to="/inregistrare">Creează primul pașaport</Link>
+          <button className="btn ghost" onClick={() => window.print()}><Icon name="print" />Descarcă PDF</button>
+        </div>
         </div>
       </aside>
     </div>

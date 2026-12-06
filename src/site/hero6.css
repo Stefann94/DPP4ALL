@@ -1,0 +1,40 @@
+/* /machete/hero-6 — richer animated hero backgrounds. Blobs come from .hm-flow (heromock.css): transform-only animation.
+   Static overlays (dot grid) are painted once and never animate. No hover lift (jurnal, regula 6). */
+
+/* text on dark backgrounds */
+.hm2-hero.wide.dark .hm2-copy h1 { color: #fff; }
+.hm2-hero.wide.dark .hm2-copy p { color: rgb(226 244 248 / .86); }
+.hm2-hero.wide.dark .hm2-demo { color: #5eead4; }
+.hm2-hero.wide.dark .hm2-proof { color: rgb(226 244 248 / .82); border-top-color: rgb(255 255 255 / .16); }
+.hm2-hero.wide.dark .hm2-proof svg { color: #5eead4; }
+.hm2-hero.wide.dark .hm2-form, .hm2-hero.wide.dark .hm2-card { box-shadow: 0 24px 60px rgb(2 12 20 / .38), 0 0 0 1px rgb(255 255 255 / .08); }
+
+/* static dot grid overlay (B3, B4) */
+.site section.hm2-hero.h6-light::after, .site section.hm2-hero.h6-aurora::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(var(--dot) 1px, transparent 1.3px); background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 85% at 35% 45%, #000 25%, transparent 80%); mask-image: radial-gradient(ellipse 75% 85% at 35% 45%, #000 25%, transparent 80%); }
+
+/* B1 · deep teal */
+.site section.hm2-hero.flow.h6-teal { background: linear-gradient(160deg, #0d5c64 0%, #0a4250 50%, #0b2c3d 100%); }
+.h6-teal .hm-flow i:nth-child(1) { background: radial-gradient(closest-side, rgb(94 234 212 / .42), rgb(94 234 212 / 0)); }
+.h6-teal .hm-flow i:nth-child(2) { background: radial-gradient(closest-side, rgb(56 189 248 / .40), rgb(56 189 248 / 0)); }
+.h6-teal .hm-flow i:nth-child(3) { background: radial-gradient(closest-side, rgb(34 211 238 / .36), rgb(34 211 238 / 0)); }
+
+/* B2 · vivid blue → cyan */
+.site section.hm2-hero.flow.h6-vivid { background: linear-gradient(135deg, #0b4a8f 0%, #0a7fb0 50%, #0aa6c2 100%); }
+.h6-vivid .hm-flow i:nth-child(1) { background: radial-gradient(closest-side, rgb(34 211 238 / .62), rgb(34 211 238 / 0)); }
+.h6-vivid .hm-flow i:nth-child(2) { background: radial-gradient(closest-side, rgb(59 130 246 / .60), rgb(59 130 246 / 0)); }
+.h6-vivid .hm-flow i:nth-child(3) { background: radial-gradient(closest-side, rgb(94 234 212 / .50), rgb(94 234 212 / 0)); }
+
+/* B3 · light but saturated, dot texture */
+.site section.hm2-hero.flow.h6-light { --dot: rgb(14 124 134 / .22); background: linear-gradient(160deg, #d9f1fb 0%, #e3f6f6 55%, #d4f3ec 100%); }
+.h6-light .hm-flow i:nth-child(1) { background: radial-gradient(closest-side, rgb(56 189 248 / .78), rgb(56 189 248 / 0)); }
+.h6-light .hm-flow i:nth-child(2) { background: radial-gradient(closest-side, rgb(34 211 238 / .72), rgb(34 211 238 / 0)); }
+.h6-light .hm-flow i:nth-child(3) { background: radial-gradient(closest-side, rgb(45 212 191 / .62), rgb(45 212 191 / 0)); }
+
+/* B4 · aurora on navy: long light bands */
+.site section.hm2-hero.flow.h6-aurora { --dot: rgb(255 255 255 / .10); background: linear-gradient(170deg, #0a1c2e 0%, #071624 100%); }
+.h6-aurora .hm-flow i { width: 95vmax; height: 30vmax; }
+.h6-aurora .hm-flow i:nth-child(1) { left: -20vmax; top: -6vmax; rotate: -14deg; background: radial-gradient(closest-side, rgb(34 211 238 / .50), rgb(34 211 238 / 0)); }
+.h6-aurora .hm-flow i:nth-child(2) { right: -30vmax; top: 10vmax; rotate: 12deg; background: radial-gradient(closest-side, rgb(14 165 233 / .45), rgb(14 165 233 / 0)); }
+.h6-aurora .hm-flow i:nth-child(3) { left: 0; bottom: -10vmax; rotate: -6deg; background: radial-gradient(closest-side, rgb(45 212 191 / .40), rgb(45 212 191 / 0)); }

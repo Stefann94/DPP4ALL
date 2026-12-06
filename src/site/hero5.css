@@ -1,0 +1,31 @@
+/* /machete/hero-5 — card joined with the phone, phone held in a hand. No hover lift (jurnal, regula 6). */
+.site section.h5-hero { overflow: hidden; }
+.h5-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.h5-right { display: flex; justify-content: flex-end; padding-bottom: 40px; }
+@media (max-width: 980px) { .h5-split { grid-template-columns: minmax(0, 1fr); } .h5-right { justify-content: center; } }
+
+/* phone + hand */
+.h5-hold { position: relative; width: fit-content; flex: none; }
+.h5-hold .ip { position: relative; z-index: 2; width: clamp(250px, min(16vw, (100svh - 260px) / 2.2), 290px) !important; }
+.h5-hand { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.h5-hand.back { z-index: 1; }
+.h5-hand.front { z-index: 3; filter: drop-shadow(-1px 2px 3px rgb(15 42 54 / .22)); }
+
+/* U1: card tucked under the phone's left edge */
+.h5-cluster { display: flex; align-items: center; }
+.h5-cluster > .hm2-card { position: relative; z-index: 0; width: 350px; margin-right: -42px; padding-right: 60px; }
+@media (max-width: 700px) {
+  .h5-cluster { flex-direction: column; gap: 22px; }
+  .h5-cluster > .hm2-card { width: 100%; margin-right: 0; padding-right: 18px; }
+}
+
+/* U2: answer on the phone screen */
+.h5-due { margin: 3cqw 5cqw 0; padding: 3.4cqw 4.2cqw; border-radius: 3.6cqw; background: #e4f3f4; display: grid; gap: .5cqw; }
+.h5-due small { font-size: max(3.4cqw, 10px); color: #0e7c86; font-weight: 700; }
+.h5-due b { font-size: max(5.2cqw, 14.5px); letter-spacing: -.015em; color: #0f2a36; }
+.h5-due span { font-size: max(3.9cqw, 11px); color: #5b6772; }
+.h5-src { display: flex; align-items: center; gap: 1.6cqw; margin: 3.4cqw 6cqw 0; font-size: max(3.9cqw, 11px); font-weight: 600; color: #0f7a5f; }
+.h5-hold .ip { width: clamp(240px, min(15vw, (100svh - 290px) / 2.2), 280px) !important; }
+.h5-right { padding-bottom: 24px; }
+.h5-hero .h5-cluster > .hm2-card.compact { width: 350px; margin-right: -40px; padding-right: 58px; }
+@media (max-width: 700px) { .h5-hero .h5-cluster > .hm2-card.compact { width: 100%; margin-right: 0; padding-right: 18px; } }

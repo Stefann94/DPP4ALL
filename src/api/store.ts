@@ -57,7 +57,7 @@ export function clearAll() { const s = seed(); state = { ...s, passports: [], ve
 export const uid = (prefix: string) => `${prefix}_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
 export const nowIso = () => new Date().toISOString();
 
-// keep tabs in sync
-window.addEventListener('storage', e => {
+// keep tabs in sync (browser only: this module is also imported by the build-time prerenderer)
+if (typeof window !== 'undefined') window.addEventListener('storage', e => {
   if (e.key === KEY && e.newValue) { try { state = JSON.parse(e.newValue); listeners.forEach(l => l()); } catch { /* ignore */ } }
 });

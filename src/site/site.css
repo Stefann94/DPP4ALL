@@ -353,3 +353,108 @@
 .s-footer form .row { flex-wrap: nowrap; }
 .s-footer form .row input { min-width: 0; flex: 1; }
 .s-footer form .row .btn { white-space: nowrap; flex: none; }
+
+/* dropdown items live inside .s-nav: undo the white brand-bar link styles (names were invisible) */
+.s-header.brand .s-dmenu .s-ditem { color: var(--ink); background: none; box-shadow: none; padding: 10px 11px; font-size: 14.5px; font-weight: 400; white-space: normal; border-radius: 10px; }
+.s-header.brand .s-dmenu .s-ditem:hover:not(:disabled) { background: var(--surface-2); box-shadow: none; }
+.s-header.brand .s-dmenu .s-ditem:disabled { color: var(--ink-3); }
+
+/* battery types — checker step and Home section */
+.s-types { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.s-type { display: grid; gap: 2px; text-align: left; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; transition: border-color .15s, background .15s; }
+.s-type b { font-weight: 600; font-size: 14px; }
+.s-type small { font-size: 12.5px; color: var(--ink-2); }
+.s-type:hover { border-color: var(--accent); }
+.s-type[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.s-btypes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.s-btype { display: grid; gap: 8px; align-content: start; justify-items: start; padding: 20px; border-radius: 16px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); color: var(--ink); text-decoration: none; transition: box-shadow .15s; }
+.s-btype:hover { text-decoration: none; box-shadow: 0 0 0 1.5px var(--accent), 0 12px 26px rgb(14 124 134 / .12); }
+.s-btype .ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+.s-btype b { font-family: var(--fh); font-size: 18px; letter-spacing: -0.01em; line-height: 1.2; }
+.s-btype small { color: var(--ink-2); font-size: 14px; }
+.s-btype .stag { margin-top: 4px; }
+@media (max-width: 980px) { .s-btypes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .s-btypes, .s-types { grid-template-columns: minmax(0, 1fr); } }
+.s-btype .ic svg { width: 21px; height: 21px; }
+
+/* navbar "Baterii" menu — M5 tiles in a panel under the navbar, page dimmed (see BatteryMenu) */
+.s-navbtn > svg { transition: transform .18s; }
+.s-navbtn.open > svg { transform: rotate(180deg); }
+.s-dim { position: fixed; left: 0; right: 0; bottom: 0; z-index: 38; background: rgb(6 18 24 / .18); backdrop-filter: blur(1.5px); -webkit-backdrop-filter: blur(1.5px); animation: s-fade .18s ease-out; }
+.s-bpanel { position: fixed; z-index: 45; container-type: inline-size; display: grid; gap: 4px; padding: 10px; background: var(--surface); color: var(--ink); border-radius: 16px; box-shadow: 0 0 0 1px var(--line), 0 24px 60px rgb(6 18 24 / .28); animation: s-pop .18s ease-out; }
+.s-bpanel::before { content: ""; position: absolute; top: -7px; left: var(--ax); width: 14px; height: 14px; margin-left: -7px; background: var(--surface); transform: rotate(45deg); border-radius: 3px 0 0 0; box-shadow: -1px -1px 0 var(--line); }
+@keyframes s-fade { from { opacity: 0; } }
+@keyframes s-pop { from { opacity: 0; transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .s-dim, .s-bpanel, .s-mdim { animation: none; } }
+
+/* tiles: 4 per row at every width; sizes follow the panel width (cqw), 820px = design size */
+.s-btiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(4px, 1cqw, 8px); }
+.site a.s-btile { display: grid; gap: clamp(3px, .75cqw, 6px); justify-items: start; align-content: start; padding: clamp(8px, 1.95cqw, 16px); border-radius: clamp(10px, 1.7cqw, 14px); background: var(--surface); box-shadow: 0 0 0 1px var(--line); color: var(--ink); font-weight: 400; white-space: normal; text-decoration: none; transition: box-shadow .15s; }
+.site a.s-btile:hover { text-decoration: none; box-shadow: 0 0 0 1.5px var(--accent), 0 10px 22px rgb(14 124 134 / .12); }
+.s-btile .pic { width: clamp(34px, 7.8cqw, 64px); aspect-ratio: 1; border-radius: clamp(10px, 1.95cqw, 16px); display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); margin-bottom: clamp(0px, .5cqw, 4px); }
+.s-btile .pic svg { width: 62%; height: 62%; }
+.s-btile b { font-size: clamp(11.5px, 1.83cqw, 15px); font-weight: 600; line-height: 1.25; }
+.s-btile small { font-size: clamp(10px, 1.52cqw, 12.5px); color: var(--ink-2); line-height: 1.4; }
+.s-btile .need { margin-top: clamp(1px, .5cqw, 4px); font-size: clamp(9.5px, 1.46cqw, 12px); font-weight: 600; padding: 3px clamp(6px, 1.1cqw, 9px); border-radius: 99px; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-strong); white-space: nowrap; }
+.s-btile .need.full { color: var(--warn); background: var(--warn-soft); box-shadow: none; }
+.s-bfoot { display: flex; gap: 6px 18px; flex-wrap: wrap; margin-top: 4px; padding: 12px 10px 4px; border-top: 1px solid var(--line); }
+.site .s-bfoot a { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-size: 13.5px; font-weight: 600; text-decoration: none; }
+.site .s-bfoot a:hover { text-decoration: underline; }
+
+/* mobile menu: same tiles, 2 per row (4 would be unreadable on a phone), page dimmed behind */
+.s-mdim { position: absolute; top: 100%; left: 0; right: 0; height: 100vh; background: rgb(6 18 24 / .18); backdrop-filter: blur(1.5px); -webkit-backdrop-filter: blur(1.5px); animation: s-fade .18s ease-out; }
+.s-mcap { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); padding: 4px 6px 2px; }
+.s-mobile { max-height: calc(100vh - 88px); overflow-y: auto; }
+.s-btiles.compact { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-bottom: 12px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
+.s-mobile a.s-btile { padding: 12px; gap: 5px; border-radius: 12px; border-bottom: 0; }
+.s-btiles.compact .pic { width: 44px; border-radius: 12px; margin: 0; }
+.s-btiles.compact b { font-size: 13.5px; }
+.s-btiles.compact .need { font-size: 11px; margin: 0; padding: 2px 8px; }
+
+/* navbar between the mobile breakpoint and full width: everything keeps its place and shrinks smoothly with the window */
+@media (min-width: 981px) and (max-width: 1320px) {
+  .s-header.brand .wrap { gap: clamp(8px, 1.6vw, 22px); }
+  .s-header.brand .s-logo { font-size: clamp(19px, 1.95vw, 26px); gap: clamp(6px, .75vw, 10px); }
+  .s-header.brand .s-logo svg { height: clamp(36px, 3.8vw, 50px); }
+  .s-header.brand.nav-v1 .s-nav { gap: clamp(3px, .45vw, 6px); }
+  .s-header.brand.nav-v1 .s-nav > a, .s-header.brand.nav-v1 .s-navbtn { font-size: clamp(13px, 1.2vw, 16px); padding: clamp(9px, .9vw, 12px) clamp(8px, 1.2vw, 16px); }
+  .s-header.brand.nav-v1 .s-tools { gap: clamp(3px, .6vw, 8px); }
+  .s-header.brand .s-iconbtn { width: clamp(36px, 3.35vw, 44px); height: clamp(36px, 3.35vw, 44px); }
+  .s-header.brand .btn.white { font-size: clamp(13px, 1.2vw, 16px); padding: clamp(9px, 1vw, 13px) clamp(11px, 1.65vw, 22px); }
+  .s-header.brand.nav-v1 .s-login { font-size: clamp(13px, 1.2vw, 16px); padding: 12px clamp(6px, .9vw, 12px); }
+}
+
+/* flow phones: never wider than their column (they overflowed by a few px around 980–1000px) */
+.s-flow .frame { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.s-flow .phone { min-width: 0; }
+.s-flow .phone .scr { overflow: hidden; }
+
+/* checker result: same height as the questions on the left; header and actions fixed, content scrolls */
+.s-checker { align-items: stretch; }
+.s-result { position: relative; top: auto; min-height: 360px; }
+.s-result-in { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.s-result .head, .s-result .foot { flex: none; }
+.s-result .body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  /* scroll shadows: appear only when there is more content above/below */
+  background:
+    linear-gradient(var(--surface) 30%, transparent) top / 100% 28px no-repeat local,
+    linear-gradient(transparent, var(--surface) 70%) bottom / 100% 28px no-repeat local,
+    radial-gradient(farthest-side at 50% 0, rgb(13 27 42 / .14), transparent) top / 100% 10px no-repeat scroll,
+    radial-gradient(farthest-side at 50% 100%, rgb(13 27 42 / .14), transparent) bottom / 100% 10px no-repeat scroll,
+    var(--surface); }
+.s-result .foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 18px; border-top: 1px solid var(--line); background: var(--surface); }
+@media (max-width: 980px) {
+  .s-result { min-height: 0; }
+  .s-result-in { position: static; }
+  .s-result .body { max-height: 60vh; }
+}
+@media print {
+  .s-result-in { position: static; }
+  .s-result .body { overflow: visible; max-height: none; background: none; }
+}
+
+/* performance: sections below the first screen are laid out and painted only when they get near the viewport
+   (looks identical; `auto` remembers the real height once rendered, so the scrollbar stays stable) */
+.site main > section:not(:first-child), .site .s-footer { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+/* the brand bar is a solid colour: the inherited glass blur was invisible but costly on every frame */
+.s-header.brand { backdrop-filter: none; -webkit-backdrop-filter: none; }

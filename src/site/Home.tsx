@@ -1,10 +1,12 @@
-// DPP4ALL — public Home page. Copy follows the plan in reports/Platforme DPP și cerințe pe categorii.md (Part 4).
-import { useState } from 'react';
+// DPP4ALL — public Home page (scope: batteries). Copy follows the plan in reports/Platforme DPP și cerințe pe categorii.md (Part 4).
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Icon } from '../components/ui';
+import { BatteryPicto } from '../components/BatteryPicto';
+import { IPhone } from '../components/IPhone';
 import { SiteLayout } from './SiteLayout';
 import { Checker, type CheckerPreset } from './Checker';
-import { HeroH3 } from './HeroParts';
+import { HeroH3, FlowBg } from './HeroParts';
 import { Timeline } from './Timeline';
 import { DemoPassport, HeroFlow } from './Mockups';
 import { CATEGORIES } from '../data/regulations';
@@ -21,9 +23,9 @@ const FEATURES: [string, string, string][] = [
 ];
 
 const FAQ: [string, React.ReactNode][] = [
-  ['Produsele mele au nevoie de pașaport acum?', <>Depinde de categorie. Bateriile au termen pe <b>18 februarie 2027</b>; regulile de siguranță (GPSR) sunt deja obligatorii pentru orice produs de consum. Restul categoriilor urmează din 2028–2030. <a href="#verificator">Verificați în 60 de secunde.</a></>],
+  ['Bateriile mele au nevoie de pașaport?', <>Bateriile pentru transport ușor (e-bike, trotinete), vehicule electrice și cele industriale peste 2 kWh au nevoie de pașaport complet de la <b>18 februarie 2027</b>. Bateriile portabile și cele auto de pornire au nevoie doar de cod QR cu informații. <a href="#verificator">Verificați în 60 de secunde.</a></>],
   ['Cine răspunde dacă fabrica e în China?', 'Pentru produsele fabricate în afara UE, răspunde importatorul sau reprezentantul autorizat. Pașaportul trebuie să existe și să fie înregistrat înainte de punerea în liberă circulație.'],
-  ['Ce trebuie să cer furnizorului?', 'Depinde de categorie: rapoarte de test, declarația de conformitate, compoziția materialelor, fișa tehnică. Verificatorul vă dă lista, iar portalul în chineză o trimite direct fabricii.'],
+  ['Ce documente îmi trebuie?', 'Declarația de conformitate, raportul UN 38.3, testele IEC 62133 sau IEC 62619, fișa tehnică, fișa de securitate și compoziția chimică. De obicei le primiți odată cu marfa. Verificatorul vă dă lista exactă pentru tipul vostru de baterie.'],
   ['Pot folosi codurile mele GS1 sau domeniul meu?', 'Da. Codul QR poate folosi GTIN-ul vostru (GS1 Digital Link) și domeniul firmei, ca să nu depindeți de noi.'],
   ['Ce se întâmplă cu datele dacă renunț?', 'Exportați tot oricând (JSON EN 18223, JSON-LD, CSV, ZIP). Pașapoartele publicate rămân accesibile 10 ani, chiar după încheierea abonamentului.'],
   ['Mă înregistrați în registrul UE?', 'Pregătim datele și trimiterea. Pentru baterii, registrul așteaptă ca Comisia să publice catalogul de date; vă anunțăm imediat ce se deschide.'],
@@ -34,11 +36,19 @@ const FAQ: [string, React.ReactNode][] = [
 export default function Home() {
   const [q, setQ] = useState<CheckerPreset>({ cat: 'baterii', sub: 'lmt', role: 'importer', b2c: true });
   const [run, setRun] = useState(0);
+  const battery = CATEGORIES[0]!;
+  // navbar "Baterii" menu → preselect that type in the checker
+  useEffect(() => {
+    const on = (e: Event) => { const sub = (e as CustomEvent<string>).detail; setQ(v => ({ ...v, sub })); setRun(r => r + 1); };
+    window.addEventListener('dpp:pick-type', on);
+    return () => window.removeEventListener('dpp:pick-type', on);
+  }, []);
   const verify = () => { setRun(r => r + 1); setTimeout(() => document.getElementById('verificator')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30); };
   return (
     <SiteLayout>
       {/* 2 · Hero (H3: copy + checker form, live answer card + supplier phone) */}
-      <section className="hm2-hero tint">
+      <section className="hm2-hero wide flow">
+        <FlowBg />
         <div className="wrap"><HeroH3 q={q} setQ={setQ} onVerify={verify} /></div>
       </section>
 
@@ -48,7 +58,7 @@ export default function Home() {
           <div className="sec-head">
             <span className="eyebrow">Am nevoie de DPP?</span>
             <h2>Ce vi se aplică, cu sursa oficială</h2>
-            <p className="lead">Schimbați categoria sau rolul oricând. Vă arătăm ce e obligatoriu azi, ce e lege adoptată și ce e doar planificat.</p>
+            <p className="lead">Schimbați tipul de baterie sau rolul oricând. Vă arătăm ce e obligatoriu azi și ce urmează, cu legea la fiecare obligație.</p>
           </div>
           <Checker key={run} preset={q} />
         </div>
@@ -58,9 +68,9 @@ export default function Home() {
       <section className="band">
         <div className="wrap s-split">
           <div>
-            <span className="eyebrow">Fabrica → voi → clientul</span>
-            <h2 style={{ marginTop: 12 }}>De la fabrică la clientul vostru, într-un singur flux</h2>
-            <p className="lead" style={{ marginTop: 14 }}>Cereți datele direct fabricii din China, în limba ei. Le extragem și le verificăm, iar voi publicați pașaportul cu cod QR, pregătit pentru registrul UE.</p>
+            <span className="eyebrow">Documente → pașaport → client</span>
+            <h2 style={{ marginTop: 12 }}>De la documentele bateriei la clientul vostru, într-un singur flux</h2>
+            <p className="lead" style={{ marginTop: 14 }}>Încărcați documentele pe care le aveți deja. Extragem datele și le verificăm, iar voi publicați pașaportul cu cod QR, pregătit pentru registrul UE.</p>
             <div className="ctas" style={{ display: 'flex', gap: 10, marginTop: 22, flexWrap: 'wrap' }}><Link className="btn primary lg" to="/inregistrare">Începe gratuit</Link><a className="btn lg" href="#demo">Vezi un pașaport demo</a></div>
           </div>
           <HeroFlow />
@@ -72,8 +82,8 @@ export default function Home() {
         <div className="wrap">
           <div className="sec-head">
             <span className="eyebrow">Calendar</span>
-            <h2>Termenele, pe categorii — nu doar pentru baterii</h2>
-            <p className="lead">Punct plin = lege adoptată. Punct punctat = dată indicativă a Comisiei, fără act delegat. Apăsați pe un termen pentru detalii.</p>
+            <h2>Termenele pentru baterii</h2>
+            <p className="lead">Toate sunt din legi adoptate, cu dată fixă. Apăsați pe un termen pentru detalii.</p>
           </div>
           <Timeline />
         </div>
@@ -85,7 +95,7 @@ export default function Home() {
           <div className="sec-head"><span className="eyebrow">De ce importatorul</span><h2>Când fabrica e în afara UE, pașaportul devine responsabilitatea voastră</h2></div>
           <div className="s-grid3">
             <div className="s-card"><span className="ic"><Icon name="shield" /></span><h3>Răspunderea e la importator</h3><p>Pentru produsele fabricate în afara UE, pașaportul trebuie să existe și să fie înregistrat înainte de punerea în liberă circulație.</p><a className="src" href="https://single-market-economy.ec.europa.eu/single-market/digital-product-passport_en" target="_blank" rel="noreferrer">Sursa: Comisia Europeană</a></div>
-            <div className="s-card"><span className="ic"><Icon name="users" /></span><h3>Datele sunt la fabrică</h3><p>Compoziția, rapoartele de test și originea materialelor le are furnizorul. Iar furnizorii întreabă adesea „de ce?” când li se cer.</p></div>
+            <div className="s-card"><span className="ic"><Icon name="doc" /></span><h3>Datele sunt împrăștiate în PDF-uri</h3><p>Declarația, rapoartele de test și fișa tehnică vin ca documente separate, de obicei în engleză. Pașaportul le cere ca date structurate, în limbile UE.</p></div>
             <div className="s-card"><span className="ic"><Icon name="alert" /></span><h3>Nu orice certificat e ce pare</h3><p>Rapoartele de test împrumutate sau modificate sunt o problemă cunoscută. Verificarea se face la laboratorul emitent, nu prin QR-ul de pe document.</p></div>
           </div>
         </div>
@@ -94,41 +104,47 @@ export default function Home() {
       {/* 6 · How it works */}
       <section id="cum-functioneaza" className="band">
         <div className="wrap">
-          <div className="sec-head"><span className="eyebrow">Cum funcționează</span><h2>De la fabrică la codul QR, în patru pași</h2></div>
+          <div className="sec-head"><span className="eyebrow">Cum funcționează</span><h2>De la documente la codul QR, în patru pași</h2></div>
           <div className="s-steps">
-            <div><span className="n">1</span><h3>Adăugați produsele</h3><p>Importați Excel-ul de la furnizor sau un CSV. Coloanele le potrivim noi, duplicatele le semnalăm.</p></div>
-            <div><span className="n">2</span><h3>Cereți datele fabricii</h3><p>Trimiteți un link. Furnizorul completează în chineză, pe telefon, fără cont, și încarcă rapoartele de test.</p></div>
+            <div><span className="n">1</span><h3>Adăugați produsele</h3><p>Importați lista de produse din Excel sau CSV. Coloanele le potrivim noi, duplicatele le semnalăm.</p></div>
+            <div><span className="n">2</span><h3>Încărcați documentele</h3><p>Declarația de conformitate, rapoartele de test, fișa tehnică. PDF-uri sau fotografii, așa cum le-ați primit.</p></div>
             <div><span className="n">3</span><h3>Verificați și aprobați</h3><p>Extragem câmpurile din documente, voi aprobați. Contorul arată ce mai lipsește pentru publicare.</p></div>
             <div><span className="n">4</span><h3>Publicați și etichetați</h3><p>Pașaport public în limbile UE, acces pe niveluri, etichete A4 sau Zebra și fișiere QR pentru linia de producție.</p></div>
           </div>
         </div>
       </section>
 
-      {/* 7 · Supplier portal */}
-      <section id="furnizori">
+      {/* 7 · Document extraction */}
+      <section id="documente">
         <div className="wrap s-split">
           <div>
-            <span className="eyebrow">Portal pentru furnizori · 供应商门户</span>
-            <h2 style={{ marginTop: 12 }}>Fabrica voastră completează în limba ei</h2>
-            <p className="lead" style={{ marginTop: 14 }}>Fiecare cerere ajunge la furnizor ca link, în chineză sau engleză. Vede exact ce câmpuri trebuie pentru categoria lui, încarcă PDF-uri sau fotografii și știe ce date rămân private. Voi vedeți progresul și trimiteți reamintiri automate.</p>
+            <span className="eyebrow">Extragere din documente</span>
+            <h2 style={{ marginTop: 12 }}>Încărcați PDF-urile, câmpurile se completează singure</h2>
+            <p className="lead" style={{ marginTop: 14 }}>Încărcați declarația de conformitate, raportul UN 38.3 sau fișa tehnică. Citim valorile, le punem în câmpurile pașaportului și vă arătăm din ce pagină vine fiecare. Voi doar confirmați.</p>
             <ul className="s-checks">
-              <li><Icon name="check" />Formulare pe categorie, cu unități și exemple</li>
-              <li><Icon name="check" />Încărcare rapoarte de test, declarații, liste de materiale</li>
-              <li><Icon name="check" />Fișiere QR pentru linia de producție</li>
+              <li><Icon name="check" />Câmpuri pe tip de baterie, cu unități și exemple</li>
+              <li><Icon name="check" />Fiecare valoare legată de pagina din document</li>
+              <li><Icon name="check" />Contor cu ce mai lipsește până la publicare</li>
             </ul>
-            <span className="muted small">Textul în chineză va fi verificat de un vorbitor nativ înainte de lansare.</span>
           </div>
           <div style={{ display: 'grid', justifyItems: 'center' }}>
-            <div className="phone auto" style={{ maxWidth: 250 }}><div className="scr">
-              <div className="bar zh" lang="zh"><b>欧盟数字产品护照 — 供应商数据填写</b><span>SC Exemplu SRL 请求</span></div>
-              <div className="body zh" lang="zh">
-                <p style={{ color: '#4b5a67' }}>您的欧盟客户请您提供以下产品数据。无需注册，手机即可填写。</p>
-                <div className="row2"><span>产品型号</span><div className="inp">EB-48V-14Ah</div></div>
-                <div className="row2"><span>材料成分</span><div className="inp">NMC 811 / 石墨</div></div>
-                <div className="file"><Icon name="upload" size={12} />上传测试报告</div>
-                <div className="btnp">开始填写</div>
+            <IPhone width={290} url="dpp4all.eu">
+              <div className="pp-top"><b>DPP4ALL</b><span>Documente</span></div>
+              <div className="sp-req">
+                <small>Pașaport în lucru</small>
+                <b>Baterie e-bike 48 V 14 Ah</b>
+                <span>Termen: 18.02.2027</span>
               </div>
-            </div></div>
+              <div className="sp-prog"><span>4 din 6 documente</span><i><em style={{ width: '67%' }} /></i></div>
+              <div className="sp-list">
+                <div className="ok"><Icon name="check" size={10} />Declarație de conformitate</div>
+                <div className="ok"><Icon name="check" size={10} />Raport UN 38.3</div>
+                <div className="ok"><Icon name="check" size={10} />Raport IEC 62133</div>
+                <div className="ok"><Icon name="check" size={10} />Fișă tehnică</div>
+                <div><Icon name="upload" size={10} />Fișă de securitate</div>
+              </div>
+              <div className="sp-btn">Încarcă document</div>
+            </IPhone>
           </div>
         </div>
       </section>
@@ -142,17 +158,19 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 9 · Categories */}
+      {/* 9 · Battery types */}
       <section id="categorii">
         <div className="wrap">
-          <div className="sec-head"><span className="eyebrow">Categorii</span><h2>O singură platformă pentru tot ce importați</h2><p className="lead">Fiecare categorie are propriul șablon de date, actualizat odată cu legislația.</p></div>
-          <div className="s-catgrid">
-            {CATEGORIES.map(c => <div key={c.id} className="s-catcard"><Icon name={c.icon} /><div><b>{c.name}</b><small>{c.badge}</small></div></div>)}
-          </div>
-          <div className="s-fam">
-            <div><b>Pașaport per bucată</b><p>Fiecare baterie are al ei: serie, stare, istoric.</p></div>
-            <div><b>Pașaport per model, legat de EPREL</b><p>Electrocasnice, anvelope, telefoane.</p></div>
-            <div><b>Pașaport în locul declarației de conformitate</b><p>Jucării, construcții, detergenți.</p></div>
+          <div className="sec-head"><span className="eyebrow">Tipuri de baterii</span><h2>Ce trebuie să aibă fiecare tip de baterie</h2><p className="lead">Regulamentul (UE) 2023/1542 împarte bateriile în două: unele au nevoie de pașaport complet, altele doar de un cod QR cu informații.</p></div>
+          <div className="s-btypes">
+            {battery.subtypes!.map(t => (
+              <a key={t.id} href="#verificator" className={'s-btype' + (t.full ? ' full' : '')} onClick={() => { setQ({ ...q, sub: t.id }); verify(); }}>
+                <span className="ic"><BatteryPicto id={t.id} size={26} /></span>
+                <b>{t.label}</b>
+                <small>{t.hint}</small>
+                <span className={'stag ' + (t.full ? 'adopted' : 'pending')}>{t.full ? 'Pașaport complet din 18.02.2027' : 'Doar cod QR din 18.02.2027'}</span>
+              </a>
+            ))}
           </div>
         </div>
       </section>
@@ -189,7 +207,7 @@ export default function Home() {
           <div className="s-prices">
             <div className="s-price"><b>Gratuit</b><span className="amt">0 €</span><p>3 produse publicate, verificator, alerte.</p></div>
             <div className="s-price"><b>Start</b><span className="amt">29 € <small>/lună</small></span><p>50 de modele, import Excel, etichete, 3 utilizatori.</p></div>
-            <div className="s-price hot"><span className="tag">Cel mai ales</span><b>Importator</b><span className="amt">89 € <small>/lună</small></span><p>500 de modele, portal furnizori nelimitat, extragere din documente, acces pe niveluri, API.</p></div>
+            <div className="s-price hot"><span className="tag">Cel mai ales</span><b>Importator</b><span className="amt">89 € <small>/lună</small></span><p>500 de modele, extragere din documente, acces pe niveluri, API.</p></div>
             <div className="s-price"><b>Business</b><span className="amt">249 € <small>/lună</small></span><p>3.000 de modele, telemetrie baterii, mai multe firme, SLA.</p></div>
           </div>
           <p className="muted small" style={{ marginTop: 14 }}>Prețuri pe lună, facturare anuală, fără TVA. Echivalent în lei pe pagina de prețuri. Prețuri de lansare, în curs de validare.</p>
@@ -220,7 +238,7 @@ export default function Home() {
       {/* 16 · Final CTA */}
       <section>
         <div className="wrap s-final">
-          <h2>Aflați în 2 minute ce produse ale voastre au nevoie de pașaport</h2>
+          <h2>Aflați în 2 minute ce trebuie să aibă bateriile voastre</h2>
           <div className="row" style={{ justifyContent: 'center' }}>
             <a className="btn primary lg" href="#verificator">Pornește verificatorul</a>
             <a className="btn lg" href="mailto:contact@dpp4all.eu?subject=Discu%C8%9Bie%2020%20minute">Programează o discuție de 20 de minute</a>
