@@ -49,11 +49,9 @@
 .hw-phone { position: absolute; left: 46cqw; top: 2cqw; width: 44cqw;
   filter: drop-shadow(0 0 .15cqw rgb(15 42 54 / .35)) drop-shadow(0 1cqw 1.4cqw rgb(15 42 54 / .3)) drop-shadow(0 4.5cqw 6cqw rgb(15 42 54 / .45)); }
 .hw-phone .hm2-iphone { position: relative !important; inset: auto !important; width: 100% !important; }
-/* phone: wide product photo, cropped on the brand wordmark */
-.hw-shot { margin: 3cqw 5cqw 0; height: 30cqw; border-radius: 3.4cqw; overflow: hidden; background: #eef1f2; box-shadow: inset 0 0 0 1px rgb(15 42 54 / .08); }
-/* 116% wide so the dark side panel of the battery is cropped off on the right */
-.hw-shot img { display: block; width: 116%; max-width: none; height: 100%; object-fit: cover; object-position: 50% 19%; user-select: none; }
-.hw .pp-hero.hw-name { padding-top: 3cqw; padding-bottom: 2.4cqw; }
+/* phone thumbnail: the battery, cropped a little closer so its wordmark reads */
+.hw-pic { overflow: hidden; background: #fff !important; }
+.hw-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 21%; transform: scale(1.25); transform-origin: 42% 27%; user-select: none; }
 
 /* phone text stays readable when the phone is small */
 .hw .pp-top { font-size: max(4.3cqw, 11.5px); }

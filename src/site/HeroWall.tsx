@@ -1,6 +1,6 @@
 // Home hero (chosen 07.12.2026 from /machete/hero-europa: variant 7 on background O).
 // A home battery photo with our QR label, the phone showing its passport, on a real room photo (palm right, leaves bottom-left).
-// Static: no animation. The battery shows its brand wordmark, enlarged (public/hero/baterie-tesla.*); the phone repeats it in a product photo.
+// Static: no animation. The battery shows its brand wordmark, enlarged (public/hero/baterie-tesla.*); the phone thumbnail is cropped on it.
 import { Link } from 'react-router-dom';
 import { Icon } from '../components/ui';
 import { IPhone } from '../components/IPhone';
@@ -19,10 +19,10 @@ function PhonePass() {
   return (
     <IPhone className="hm2-iphone" width="100%" url="dpp4all.eu">
       <div className="pp-top"><b>DPP4ALL</b><span>Pașaportul bateriei</span></div>
-      <div className="hw-shot"><img src={IMG} alt="" draggable={false} /></div>
-      <div className="pp-hero hw-name"><div><b>Baterie de casă 13,5 kWh</b><small>Serie PW-2207</small></div></div>
+      <div className="pp-hero"><span className="pp-pic hw-pic"><img src={IMG} alt="" draggable={false} /></span><div><b>Baterie de casă 13,5 kWh</b><small>Serie PW-2207</small></div></div>
+      <div className="pp-chips"><span>Reg. (UE) 2023/1542</span></div>
       <div className="pp-rows">{ROWS.map(([k, v]) => <div key={k}><span>{k}</span><b>{v}</b></div>)}<div><span>Stare (SoH)</span><em><Icon name="lock" size={11} />Restricționat</em></div></div>
-      <div className="pp-docs"><small>Documente</small><span><Icon name="doc" size={12} />Declarația UE de conformitate</span></div>
+      <div className="pp-docs"><small>Documente</small><span><Icon name="doc" size={12} />Declarația UE de conformitate</span><span><Icon name="recycle" size={12} />Unde predați bateria uzată</span></div>
     </IPhone>
   );
 }
