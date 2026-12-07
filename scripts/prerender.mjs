@@ -11,6 +11,8 @@ const dist = path.resolve('dist');
 const PAGES = [
   {
     url: '/', file: 'index.html', entries: ['src/site/Home.tsx'],
+    // hero background photo (HeroWall): fetched in parallel with the HTML (React already preloads the battery image)
+    head: '<link rel="preload" as="image" href="/hero/fundal-o.webp" fetchpriority="high">',
   },
 ];
 

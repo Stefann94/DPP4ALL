@@ -6,7 +6,7 @@ import { BatteryPicto } from '../components/BatteryPicto';
 import { IPhone } from '../components/IPhone';
 import { SiteLayout } from './SiteLayout';
 import { Checker, type CheckerPreset } from './Checker';
-import { HeroH3, FlowBg } from './HeroParts';
+import { HeroWall } from './HeroWall';
 import { Timeline } from './Timeline';
 import { DemoPassport, HeroFlow } from './Mockups';
 import { CATEGORIES } from '../data/regulations';
@@ -46,11 +46,8 @@ export default function Home() {
   const verify = () => { setRun(r => r + 1); setTimeout(() => document.getElementById('verificator')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30); };
   return (
     <SiteLayout>
-      {/* 2 · Hero (H3: copy + checker form, live answer card + supplier phone) */}
-      <section className="hm2-hero wide flow">
-        <FlowBg />
-        <div className="wrap"><HeroH3 q={q} setQ={setQ} onVerify={verify} /></div>
-      </section>
+      {/* 2 · Hero: battery + phone on the room photo (machete/hero-europa, varianta 7, fundal O) */}
+      <HeroWall />
 
       {/* 3 · Checker result */}
       <section id="verificator">
